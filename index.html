@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PrimeDistributors | B2B & B2C Platform</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Base & Reset */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+        }
+        .container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+        /* Header & Navigation */
+        .site-header {
+            background: #fff;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+        }
+        .logo { font-size: 1.8rem; font-weight: 800; color: #2a4365; }
+        .logo span { color: #3182ce; }
+        .user-auth {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+        .auth-btn {
+            padding: 8px 20px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+        .login-btn {
+            border: 2px solid #2a4365;
+            color: #2a4365;
+            background: transparent;
+        }
+        .login-btn:hover { background: #2a4365; color: white; }
+        .wholesale-btn, .cart-btn {
+            background: #3182ce;
+            color: white;
+        }
+        .wholesale-btn:hover, .cart-btn:hover { background: #2c5282; }
+        .cart-btn { position: relative; }
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #e53e3e;
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            font-size: 0.7rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Mega Menu */
+        .mega-menu-wrapper {
+            background: #fff;
+            border-top: 1px solid #eee;
+        }
+        .nav-primary {
+            display: flex;
+            list-style: none;
+            position: relative;
+        }
+        .nav-primary > li { position: relative; }
+        .nav-primary a {
+            display: block;
+            padding: 18px 22px;
+            text-decoration: none;
+            color: #4a5568;
+            font-weight: 600;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+        }
+        .nav-primary a:hover, .nav-primary > li:hover > a {
+            color: #3182ce;
+            border-bottom-color: #3182ce;
+            background-color: #f7fafc;
+        }
+        .mega-dropdown {
+            display: none;
+            position: absolute;
+            left: 0;
+            top: 100%;
+            background: white;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            border-radius: 0 0 8px 8px;
+            width: 800px;
+            padding: 30px;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+            z-index: 100;
+        }
+        .nav-primary > li:hover .mega-dropdown { display: grid; }
+        .mega-col h4 {
+            font-size: 0.95rem;
+            color: #2d3748;
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .mega-col ul { list-style: none; }
+        .mega-col li { margin-bottom: 10px; }
+        .mega-col a {
+            padding: 5px 0;
+            border: none;
+            color: #4a5568;
+            font-weight: normal;
+        }
+        .mega-col a:hover { color: #3182ce; background: transparent; }
+
+        /* Hero & Search */
+        .hero {
+            background: linear-gradient(135deg, #2a4365 0%, #4c7cb5 100%);
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .hero h1 { font-size: 3rem; margin-bottom: 15px; }
+        .hero p { font-size: 1.2rem; max-width: 700px; margin: 0 auto 30px; opacity: 0.9; }
+        .predictive-search-container {
+            max-width: 700px;
+            margin: 30px auto 0;
+            position: relative;
+        }
+        #predictiveSearch {
+            width: 100%;
+            padding: 18px 25px;
+            border-radius: 50px;
+            border: none;
+            font-size: 1.1rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        .search-results {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            margin-top: 10px;
+            color: #333;
+            z-index: 10;
+        }
+        .search-results.active { display: block; }
+        .result-item {
+            padding: 15px 20px;
+            border-bottom: 1px solid #eee;
+            cursor: pointer;
+        }
+        .result-item:hover { background: #f7fafc; }
+
+        /* Product Grid & Filters */
+        .catalog-section { padding: 40px 0; }
+        .section-title {
+            font-size: 2rem;
+            color: #2d3748;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+        .catalog-layout {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 40px;
+        }
+        .filters-sidebar {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            align-self: start;
+        }
+        .filter-group { margin-bottom: 25px; }
+        .filter-group h4 {
+            font-size: 1.1rem;
+            margin-bottom: 12px;
+            color: #2a4365;
+        }
+        .filter-option {
+            display: flex;
+            align-items: center;
+            margin-bottom: 8px;
+            cursor: pointer;
+        }
+        .filter-option input { margin-right: 10px; }
+        .price-range { width: 100%; margin-top: 10px; }
+        .apply-filters {
+            background: #3182ce;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            width: 100%;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        .apply-filters:hover { background: #2c5282; }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 30px;
+        }
+        .product-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 7px 20px rgba(0,0,0,0.07);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.12);
+        }
+        .product-img {
+            height: 200px;
+            background: #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #777;
+            font-size: 0.9rem;
+        }
+        .product-info { padding: 20px; }
+        .product-category {
+            color: #718096;
+            font-size: 0.85rem;
+            margin-bottom: 5px;
+        }
+        .product-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: #2d3748;
+        }
+        .price-container { margin-bottom: 15px; }
+        .retail-price {
+            color: #e53e3e;
+            font-size: 1.4rem;
+            font-weight: 800;
+        }
+        .wholesale-price {
+            color: #3182ce;
+            font-size: 1.1rem;
+            font-weight: 600;
+            display: none;
+        }
+        .wholesale-price.visible { display: block; }
+        .product-tag {
+            display: inline-block;
+            background: #38a169;
+            color: white;
+            padding: 3px 10px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-top: 5px;
+        }
+        .add-to-cart {
+            width: 100%;
+            padding: 12px;
+            background: #38a169;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        .add-to-cart:hover { background: #2f855a; }
+
+        /* Footer */
+        .site-footer {
+            background: #2d3748;
+            color: #cbd5e0;
+            padding: 50px 0 30px;
+            margin-top: 80px;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        .footer-col h4 {
+            color: white;
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+        .footer-col ul { list-style: none; }
+        .footer-col li { margin-bottom: 12px; }
+        .footer-col a {
+            color: #a0aec0;
+            text-decoration: none;
+        }
+        .footer-col a:hover { color: #3182ce; }
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #4a5568;
+            color: #a0aec0;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .catalog-layout { grid-template-columns: 1fr; }
+            .mega-dropdown { width: 600px; grid-template-columns: repeat(3, 1fr); }
+            .footer-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 768px) {
+            .header-top { flex-direction: column; gap: 15px; }
+            .user-auth { width: 100%; justify-content: center; }
+            .nav-primary { flex-wrap: wrap; justify-content: center; }
+            .nav-primary a { padding: 15px; }
+            .mega-dropdown {
+                position: static;
+                width: 100%;
+                display: none;
+                box-shadow: none;
+                padding: 20px;
+            }
+            .hero h1 { font-size: 2.2rem; }
+            .products-grid { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+        }
+        @media (max-width: 576px) {
+            .footer-grid { grid-template-columns: 1fr; }
+            .products-grid { grid-template-columns: 1fr; }
+        }
+
+        /* Dynamic State Styles */
+        .user-status {
+            font-size: 0.9rem;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+        .status-retail { background: #e6fffa; color: #234e52; }
+        .status-wholesale { background: #ebf8ff; color: #2a4365; }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header class="site-header">
+        <div class="container">
+            <div class="header-top">
+                <div class="logo">Prime<span>Distributors</span></div>
+                <div class="user-auth">
+                    <div class="user-status status-retail">Shopping as: Retail Customer</div>
+                    <a href="#" class="auth-btn login-btn" id="loginToggle"><i class="fas fa-user"></i> Log In</a>
+                    <a href="#" class="auth-btn wholesale-btn" id="wholesaleToggle"><i class="fas fa-tag"></i> Apply for Wholesale</a>
+                    <a href="#" class="auth-btn cart-btn"><i class="fas fa-shopping-cart"></i> Cart <span class="cart-count">3</span></a>
+                </div>
+            </div>
+            <nav class="mega-menu-wrapper">
+                <ul class="nav-primary">
+                    <li><a href="#">Home</a></li>
+                    <li>
+                        <a href="#">Industrial Parts <i class="fas fa-chevron-down"></i></a>
+                        <div class="mega-dropdown">
+                            <div class="mega-col">
+                                <h4>Hydraulics</h4>
+                                <ul>
+                                    <li><a href="#">Cylinders</a></li>
+                                    <li><a href="#">Valves</a></li>
+                                    <li><a href="#">Pumps & Motors</a></li>
+                                    <li><a href="#">Seals & Kits</a></li>
+                                </ul>
+                            </div>
+                            <div class="mega-col">
+                                <h4>Electrical</h4>
+                                <ul>
+                                    <li><a href="#">Connectors</a></li>
+                                    <li><a href="#">Wire & Cable</a></li>
+                                    <li><a href="#">Control Units</a></li>
+                                    <li><a href="#">Sensors</a></li>
+                                </ul>
+                            </div>
+                            <div class="mega-col">
+                                <h4>Fasteners</h4>
+                                <ul>
+                                    <li><a href="#">Bolts & Nuts</a></li>
+                                    <li><a href="#">Screws</a></li>
+                                    <li><a href="#">Anchors</a></li>
+                                    <li><a href="#">Specialty</a></li>
+                                </ul>
+                            </div>
+                            <div class="mega-col">
+                                <h4>New Arrivals</h4>
+                                <ul>
+                                    <li><a href="#">View All New Stock</a></li>
+                                    <li><a href="#">Seasonal Picks</a></li>
+                                    <li><a href="#"><strong>Pre-Order Now</strong></a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </li>
+                    <li><a href="#">Brands</a></li>
+                    <li><a href="#">Resources</a></li>
+                    <li><a href="#">Support</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero & Search -->
+    <section class="hero">
+        <div class="container">
+            <h1>Industrial Supply for Professionals</h1>
+            <p>Browse our wholesale catalog with thousands of parts. Retail customers welcome. Experience fast search, bulk pricing, and a platform built to scale with your business.</p>
+            <div class="predictive-search-container">
+                <input type="text" id="predictiveSearch" placeholder="Search by part number, name, or specification... (Try 'sensor' or 'valve')">
+                <div class="search-results" id="searchResults">
+                    <div class="result-item"><strong>Proximity Sensor</strong> - PN: PS-X230</div>
+                    <div class="result-item"><strong>Pressure Relief Valve</strong> - Category: Hydraulics</div>
+                    <div class="result-item"><strong>Sensor Cable, 5m</strong> - PN: SC-5M-BLK</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Catalog -->
+    <main class="container catalog-section">
+        <h2 class="section-title">Featured Products</h2>
+        <div class="catalog-layout">
+            <!-- Filters Sidebar -->
+            <aside class="filters-sidebar">
+                <h3>Filter Products</h3>
+                <div class="filter-group">
+                    <h4>Category</h4>
+                    <label class="filter-option"><input type="checkbox" class="cat-filter" value="hydraulics"> Hydraulics</label>
+                    <label class="filter-option"><input type="checkbox" class="cat-filter" value="electrical"> Electrical</label>
+                    <label class="filter-option"><input type="checkbox" class="cat-filter" value="fasteners"> Fasteners</label>
+                </div>
+                <div class="filter-group">
+                    <h4>Price Range</h4>
+                    <input type="range" min="1" max="1000" value="500" class="price-range" id="priceRange">
+                    <div>Max: $<span id="priceValue">500</span></div>
+                </div>
+                <div class="filter-group">
+                    <h4>Stock Status</h4>
+                    <label class="filter-option"><input type="checkbox" value="instock"> In Stock</label>
+                    <label class="filter-option"><input type="checkbox" value="preorder"> Pre-Order</label>
+                </div>
+                <button class="apply-filters" id="applyFilters">Apply Filters</button>
+                <button class="apply-filters" style="background: #a0aec0; margin-top: 10px;" id="resetFilters">Reset All</button>
+            </aside>
+
+            <!-- Product Grid -->
+            <div class="products-grid" id="productsGrid">
+                <!-- Product 1 -->
+                <div class="product-card" data-category="hydraulics" data-price="245" data-stock="instock">
+                    <div class="product-img">Hydraulic Valve Image</div>
+                    <div class="product-info">
+                        <div class="product-category">HYDRAULICS</div>
+                        <h3 class="product-title">Proportional Directional Valve</h3>
+                        <div class="price-container">
+                            <div class="retail-price">$245.00</div>
+                            <div class="wholesale-price" id="wholesalePrice1">Wholesale: $196.00</div>
+                        </div>
+                        <div class="product-tag">IN STOCK</div>
+                        <button class="add-to-cart" onclick="addToCart('Proportional Valve')">Add to Cart</button>
+                    </div>
+                </div>
+                <!-- Product 2 -->
+                <div class="product-card" data-category="electrical" data-price="89" data-stock="instock">
+                    <div class="product-img">Industrial Sensor Image</div>
+                    <div class="product-info">
+                        <div class="product-category">ELECTRICAL</div>
+                        <h3 class="product-title">IP67 Proximity Sensor</h3>
+                        <div class="price-container">
+                            <div class="retail-price">$89.99</div>
+                            <div class="wholesale-price" id="wholesalePrice2">Wholesale: $71.99</div>
+                        </div>
+                        <div class="product-tag">IN STOCK</div>
+                        <button class="add-to-cart" onclick="addToCart('Proximity Sensor')">Add to Cart</button>
+                    </div>
+                </div>
+                <!-- Product 3 -->
+                <div class="product-card" data-category="fasteners" data-price="450" data-stock="preorder">
+                    <div class="product-img">Bulk Fasteners Image</div>
+                    <div class="product-info">
+                        <div class="product-category">FASTENERS</div>
+                        <h3 class="product-title">Titanium Bolt Kit (100pc)</h3>
+                        <div class="price-container">
+                            <div class="retail-price">$450.00</div>
+                            <div class="wholesale-price" id="wholesalePrice3">Wholesale: $360.00</div>
+                        </div>
+                        <div class="product-tag" style="background:#d69e2e;">PRE-ORDER</div>
+                        <button class="add-to-cart" onclick="addToCart('Titanium Bolt Kit')">Notify When In Stock</button>
+                    </div>
+                </div>
+                <!-- Product 4 -->
+                <div class="product-card" data-category="hydraulics" data-price="1200" data-stock="instock">
+                    <div class="product-img">Hydraulic Cylinder Image</div>
+                    <div class="product-info">
+                        <div class="product-category">HYDRAULICS</div>
+                        <h3 class="product-title">High-Tonnage Cylinder</h3>
+                        <div class="price-container">
+                            <div class="retail-price">$1,200.00</div>
+                            <div class="wholesale-price" id="wholesalePrice4">Wholesale: $960.00</div>
+                        </div>
+                        <div class="product-tag">IN STOCK</div>
+                        <button class="add-to-cart" onclick="addToCart('High-Tonnage Cylinder')">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>PrimeDistributors</h4>
+                    <p>Your scalable, modern partner for industrial supply. Built on a fully custom WordPress platform designed for growth.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Account Types</h4>
+                    <ul>
+                        <li><a href="#">Retail Checkout</a></li>
+                        <li><a href="#" id="footerWholesaleLink">Apply for Wholesale</a></li>
+                        <li><a href="#">Manage Your Account</a></li>
+                        <li><a href="#">Order History</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Platform Features</h4>
+                    <ul>
+                        <li><a href="#">Live Inventory</a></li>
+                        <li><a href="#">Bulk Order Tools</a></li>
+                        <li><a href="#">Product Catalogs</a></li>
+                        <li><a href="#">No-Code CMS</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Technical</h4>
+                    <ul>
+                        <li><a href="#">WordPress Admin</a></li>
+                        <li><a href="#">Performance</a></li>
+                        <li><a href="#">Security</a></li>
+                        <li><a href="#">Scalability Roadmap</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2023 PrimeDistributors. A fully custom, scalable distributor e-commerce platform. This is a functional prototype.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Simulate User Login State
+        let isWholesaleUser = false;
+
+        // Toggle Wholesale View
+        document.getElementById('wholesaleToggle').addEventListener('click', function(e) {
+            e.preventDefault();
+            if(!isWholesaleUser) {
+                // Simulate applying for wholesale
+                if(confirm("You will be redirected to a secure wholesale application form. Your account will be pending admin approval. Continue?")) {
+                    alert("Application form would load here. For this demo, we'll toggle your view to 'Approved Wholesale'.");
+                    isWholesaleUser = true;
+                    updateUIForWholesale();
+                }
+            } else {
+                // Log out of wholesale (for demo)
+                isWholesaleUser = false;
+                updateUIForWholesale();
+            }
+        });
+
+        // Toggle Login
+        document.getElementById('loginToggle').addEventListener('click', function(e) {
+            e.preventDefault();
+            const userType = prompt("Enter 'retail' or 'wholesale' to simulate login (use password 'demo'):", "wholesale");
+            if (userType === 'wholesale') {
+                isWholesaleUser = true;
+                updateUIForWholesale();
+                alert("Logged in as Approved Wholesale Account.");
+            } else {
+                isWholesaleUser = false;
+                updateUIForWholesale();
+                alert("Logged in as Retail Customer.");
+            }
+        });
+
+        // Update UI based on wholesale status
+        function updateUIForWholesale() {
+            const statusDiv = document.querySelector('.user-status');
+            const wholesalePrices = document.querySelectorAll('.wholesale-price');
+            const authBtn = document.getElementById('wholesaleToggle');
+
+            if(isWholesaleUser) {
+                statusDiv.textContent = "Shopping as: Approved Wholesale Account";
+                statusDiv.className = "user-status status-wholesale";
+                wholesalePrices.forEach(price => price.classList.add('visible'));
+                authBtn.innerHTML = '<i class="fas fa-tag"></i> Wholesale View Active';
+                authBtn.style.background = '#38a169';
+            } else {
+                statusDiv.textContent = "Shopping as: Retail Customer";
+                statusDiv.className = "user-status status-retail";
+                wholesalePrices.forEach(price => price.classList.remove('visible'));
+                authBtn.innerHTML = '<i class="fas fa-tag"></i> Apply for Wholesale';
+                authBtn.style.background = '#3182ce';
+            }
+        }
+
+        // Predictive Search Simulation
+        const searchInput = document.getElementById('predictiveSearch');
+        const searchResults = document.getElementById('searchResults');
+
+        searchInput.addEventListener('focus', () => {
+            searchResults.classList.add('active');
+        });
+        searchInput.addEventListener('blur', () => {
+            setTimeout(() => searchResults.classList.remove('active'), 200);
+        });
+        searchInput.addEventListener('input', (e) => {
+            if(e.target.value.length > 1) {
+                searchResults.classList.add('active');
+            } else {
+                searchResults.classList.remove('active');
+            }
+        });
+
+        // Price Range Slider
+        const priceSlider = document.getElementById('priceRange');
+        const priceValue = document.getElementById('priceValue');
+        priceSlider.addEventListener('input', () => {
+            priceValue.textContent = priceSlider.value;
+        });
+
+        // Filtering Logic
+        document.getElementById('applyFilters').addEventListener('click', applyFilters);
+        document.getElementById('resetFilters').addEventListener('click', resetFilters);
+
+        function applyFilters() {
+            const selectedCats = Array.from(document.querySelectorAll('.cat-filter:checked')).map(cb => cb.value);
+            const maxPrice = parseInt(priceSlider.value);
+            const selectedStock = Array.from(document.querySelectorAll('input[type="checkbox"]:checked')).map(cb => cb.value).filter(v => v!=='hydraulics' && v!=='electrical' && v!=='fasteners');
+
+            const products = document.querySelectorAll('.product-card');
+            products.forEach(product => {
+                const cat = product.dataset.category;
+                const price = parseInt(product.dataset.price);
+                const stock = product.dataset.stock;
+
+                let show = true;
+                if(selectedCats.length > 0 && !selectedCats.includes(cat)) show = false;
+                if(price > maxPrice) show = false;
+                if(selectedStock.length > 0 && !selectedStock.includes(stock)) show = false;
+
+                product.style.display = show ? 'block' : 'none';
+            });
+            alert(`Filters applied! Showing products matching ${selectedCats.join(', ') || 'all categories'}, under $${maxPrice}.`);
+        }
+
+        function resetFilters() {
+            document.querySelectorAll('input[type="checkbox"]').forEach(cb => cb.checked = false);
+            priceSlider.value = 500;
+            priceValue.textContent = 500;
+            document.querySelectorAll('.product-card').forEach(p => p.style.display = 'block');
+            alert("All filters reset.");
+        }
+
+        // Cart Function
+        window.addToCart = function(productName) {
+            const cartCount = document.querySelector('.cart-count');
+            let count = parseInt(cartCount.textContent);
+            cartCount.textContent = count + 1;
+            alert(`Added "${productName}" to cart. Cart now has ${count + 1} items.`);
+        }
+
+        // Footer wholesale link
+        document.getElementById('footerWholesaleLink').addEventListener('click', function(e) {
+            e.preventDefault();
+            document.getElementById('wholesaleToggle').click();
+        });
+
+        // Initialize
+        updateUIForWholesale();
+        console.log("Distributor Platform Prototype Loaded. Key Features: Mega Menu, Predictive Search, Wholesale/Retail View Toggle, Live Filtering.");
+    </script>
+</body>
+</html>
